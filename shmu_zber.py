@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-shmu_zber.py  -  verzia 1.0.0 (2026-12-06)
+shmu_zber.py  -  verzia 1.0.1 (2026-12-06)
 
 Pravidelny zber otvorenych klimatickych dat SHMU (opendata.shmu.sk).
 
@@ -36,14 +36,17 @@ import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-VERZIA = "1.0.0"
+VERZIA = "1.0.1"
 
 ZAKLAD_URL = "https://opendata.shmu.sk/meteorology/climate/"
 URL_MINUTOVE = "now/data/"
 URL_DENNE = "recent/data/daily/"
 
 # Hodina sa uzavrie, ked uz mame zaznamy aspon o tolko minut za jej koncom.
-REZERVA_UZAVRETIA_MIN = 15
+REZERVA_UZAVRETIA_MIN = 120
+# Kolko hodin dozadu si pamatame, ktore minuty uzavretych hodin uz boli zapocitane
+# (na rozlisenie opakovanych a skutocne novych neskorych zaznamov).
+PAMAT_MINUT_HODIN = 48
 # Minimalny pocet platnych minut v hodine:
 MIN_MINUT_PRIEMER = 30   # pre priemery, minima, maxima, smer vetra
 MIN_MINUT_SUCET = 54     # pre sucty (zrazky, svit) - 90 % hodiny
@@ -273,7 +276,11 @@ def spracuj_minutove(zaklad, vystup, stav, log, max_suborov=None):
         if p not in priecinky:
             del hotove[p]
 
-    stiahnute = neskore = 0
+    masky = stav.setdefault("uzavrete_minuty", {})         # 'ind|hodina' -> bitova maska minut
+    neskore_opak = neskore_nove = neskore_stare = 0
+    nove_podla_hodiny = {}
+    hodiny_v_pamati = {k.split("|")[1] for k in masky}
+    stiahnute = 0
     nove_hodiny_spolu = 0
     for priecinok in priecinky:
         url_p = url_data + priecinok + "/"
@@ -297,7 +304,20 @@ def spracuj_minutove(zaklad, vystup, stav, log, max_suborov=None):
                     continue
                 hodina = str(z["minuta"])[:13] + ":00"
                 if uzavrete_do and hodina <= uzavrete_do:
-                    neskore += 1
+                    kluc_m = "%s|%s" % (z["ind_kli"], hodina)
+                    minuta_c = int(str(z["minuta"])[14:16])
+                    if kluc_m in masky:
+                        if masky[kluc_m] >> minuta_c & 1:
+                            neskore_opak += 1
+                        else:
+                            neskore_nove += 1
+                            nove_podla_hodiny[hodina] = nove_podla_hodiny.get(hodina, 0) + 1
+                    elif hodina in hodiny_v_pamati:
+                        # hodina je v pamati, ale stanica v nej nemala ziadny zaznam
+                        neskore_nove += 1
+                        nove_podla_hodiny[hodina] = nove_podla_hodiny.get(hodina, 0) + 1
+                    else:
+                        neskore_stare += 1
                     continue
                 buffer.append(z)
             uz.add(nazov)
@@ -319,6 +339,12 @@ def spracuj_minutove(zaklad, vystup, stav, log, max_suborov=None):
                 else:
                     zostava.append(z)
             if skupiny:
+                for (stanica, hodina), minuty in skupiny.items():
+                    maska = 0
+                    for m in minuty:
+                        maska |= 1 << int(m[14:16])
+                    masky["%s|%s" % (stanica, hodina)] = maska
+                    hodiny_v_pamati.add(hodina)
                 vysl = {k: spocitaj_hodinu(list(v.values())) for k, v in skupiny.items()}
                 zapis_hodiny(vystup, vysl)
                 nove_hodiny_spolu += len(vysl)
@@ -333,10 +359,22 @@ def spracuj_minutove(zaklad, vystup, stav, log, max_suborov=None):
         if max_suborov is not None and stiahnute >= max_suborov:
             break
 
+    # zabudni masky starsie ako PAMAT_MINUT_HODIN
+    if uzavrete_do:
+        hranica_pamati = (dt.datetime.fromisoformat(uzavrete_do)
+                          - dt.timedelta(hours=PAMAT_MINUT_HODIN)).strftime("%Y-%m-%dT%H:00")
+        for k in [k for k in masky if k.split("|")[1] < hranica_pamati]:
+            del masky[k]
     uloz_json(cesta_buf, buffer)
     log("Minutove: stiahnutych %d novych suborov, zapisanych %d stanica-hodin, "
-        "uzavrete do %s, rozpracovanych zaznamov %d, neskorych zaznamov (ignorovane) %d"
-        % (stiahnute, nove_hodiny_spolu, uzavrete_do, len(buffer), neskore))
+        "uzavrete do %s, rozpracovanych zaznamov %d"
+        % (stiahnute, nove_hodiny_spolu, uzavrete_do, len(buffer)))
+    log("Neskore zaznamy (prisli po uzavreti hodiny, nezapocitane): opakovane %d, "
+        "NOVE %d, starsie ako pamat %d" % (neskore_opak, neskore_nove, neskore_stare))
+    if nove_podla_hodiny:
+        top = sorted(nove_podla_hodiny.items(), key=lambda x: -x[1])[:10]
+        log("NOVE neskore zaznamy podla hodiny (najviac): " +
+            ", ".join("%s: %d" % (h, n) for h, n in top))
 
 
 # ---------------------------------------------------------------------------
