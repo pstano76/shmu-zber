@@ -1,0 +1,26 @@
+2026-12-06 12:19:49 UTC  === shmu_zber 1.0.0 start ===
+2026-12-06 12:19:50 UTC  Minutove: na serveri 32 dennych priecinkov (20261105 az 20261206)
+2026-12-06 12:57:21 UTC  Minutove: stiahnutych 9096 novych suborov, zapisanych 72412 stanica-hodin, uzavrete do 2026-12-06T11:00, rozpracovanych zaznamov 5095, neskorych zaznamov (ignorovane) 25822
+2026-12-06 12:57:23 UTC  Denne: 2025-01 novy, 3131 zaznamov, 101 stanic
+2026-12-06 12:57:26 UTC  Denne: 2025-02 novy, 2828 zaznamov, 101 stanic
+2026-12-06 12:57:28 UTC  Denne: 2025-03 novy, 3131 zaznamov, 101 stanic
+2026-12-06 12:57:30 UTC  Denne: 2025-04 novy, 3030 zaznamov, 101 stanic
+2026-12-06 12:57:32 UTC  Denne: 2025-05 novy, 3131 zaznamov, 101 stanic
+2026-12-06 12:57:34 UTC  Denne: 2025-06 novy, 3030 zaznamov, 101 stanic
+2026-12-06 12:57:36 UTC  Denne: 2025-07 novy, 3131 zaznamov, 101 stanic
+2026-12-06 12:57:38 UTC  Denne: 2025-08 novy, 3131 zaznamov, 101 stanic
+2026-12-06 12:57:40 UTC  Denne: 2025-09 novy, 3030 zaznamov, 101 stanic
+2026-12-06 12:57:42 UTC  Denne: 2025-10 novy, 3131 zaznamov, 101 stanic
+2026-12-06 12:57:43 UTC  Denne: 2025-11 novy, 3030 zaznamov, 101 stanic
+2026-12-06 12:57:45 UTC  Denne: 2025-12 novy, 3131 zaznamov, 101 stanic
+2026-12-06 12:57:47 UTC  Denne: 2026-01 novy, 3131 zaznamov, 101 stanic
+2026-12-06 12:57:49 UTC  Denne: 2026-02 novy, 2828 zaznamov, 101 stanic
+2026-12-06 12:57:51 UTC  Denne: 2026-03 novy, 3131 zaznamov, 101 stanic
+2026-12-06 12:57:53 UTC  Denne: 2026-04 novy, 3030 zaznamov, 101 stanic
+2026-12-06 12:57:55 UTC  Denne: 2026-05 novy, 3131 zaznamov, 101 stanic
+2026-12-06 12:57:57 UTC  Denne: 2026-06 novy, 3060 zaznamov, 102 stanic
+2026-12-06 12:57:59 UTC  Denne: 2026-07 novy, 3162 zaznamov, 102 stanic
+2026-12-06 12:58:01 UTC  Denne: 2026-08 novy, 3162 zaznamov, 102 stanic
+2026-12-06 12:58:05 UTC  Denne: 2026-09 novy, 3060 zaznamov, 102 stanic
+2026-12-06 12:58:05 UTC  Denne: na serveri 21 mesiacov, stiahnutych/aktualizovanych 21
+2026-12-06 12:58:05 UTC  === koniec, chyb: 0 ===
