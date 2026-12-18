@@ -185,3 +185,9 @@
 2026-12-18 03:01:40 UTC  Neskore zaznamy (prisli po uzavreti hodiny, nezapocitane): opakovane 0, NOVE 0, starsie ako pamat 0
 2026-12-18 03:01:40 UTC  Denne: na serveri 21 mesiacov, stiahnutych/aktualizovanych 0
 2026-12-18 03:01:40 UTC  === koniec, chyb: 0 ===
+2026-12-18 14:59:49 UTC  === shmu_zber 1.0.1 start ===
+2026-12-18 14:59:50 UTC  Minutove: na serveri 32 dennych priecinkov (20261117 az 20261218)
+2026-12-18 15:01:18 UTC  Minutove: stiahnutych 144 novych suborov, zapisanych 1152 stanica-hodin, uzavrete do 2026-12-18T11:00, rozpracovanych zaznamov 17773
+2026-12-18 15:01:18 UTC  Neskore zaznamy (prisli po uzavreti hodiny, nezapocitane): opakovane 0, NOVE 0, starsie ako pamat 0
+2026-12-18 15:01:18 UTC  Denne: na serveri 21 mesiacov, stiahnutych/aktualizovanych 0
+2026-12-18 15:01:18 UTC  === koniec, chyb: 0 ===
