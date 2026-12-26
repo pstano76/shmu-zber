@@ -1,4 +1,4 @@
-# GitHub Actions - denny zber dat SHMU (verzia 1.0.0, 2026-12-06)
+# GitHub Actions - denny zber dat SHMU (verzia 1.1.0, 2026-12-26)
 # Umiestnenie v repozitari: .github/workflows/zber.yml
 name: Zber SHMU
 
@@ -27,6 +27,10 @@ jobs:
 
       - name: Stiahni a prepocitaj data
         run: python3 shmu_zber.py --vystup data
+
+      - name: Zrazkomerne stanice
+        if: always()
+        run: python3 shmu_zrazkomery.py --vystup data --max-minut 45
 
       - name: Uloz vysledky do repozitara
         if: always()
