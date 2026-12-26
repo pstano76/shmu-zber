@@ -1,0 +1,4 @@
+2026-12-26 16:46:48 UTC  === shmu_zrazkomery 1.0.0 start ===
+2026-12-26 16:46:49 UTC  Na serveri 32 dennych priecinkov (20261125 az 20261226)
+2026-12-26 17:22:19 UTC  Stiahnutych 9148 suborov, 9082721 zaznamov; novych stanica-hodin 152815, doplnenych 195, neuplnych v pamati 471, najnovsia minuta 2026-12-26T17:19 UTC
+2026-12-26 17:22:19 UTC  === koniec ===
