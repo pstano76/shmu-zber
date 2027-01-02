@@ -54,3 +54,7 @@
 2027-01-02 09:20:20 UTC  Na serveri 32 dennych priecinkov (20261202 az 20270102)
 2027-01-02 09:21:36 UTC  Stiahnutych 144 suborov, 138195 zaznamov; novych stanica-hodin 2315, doplnenych 1, neuplnych v pamati 559, najnovsia minuta 2027-01-02T09:19 UTC
 2027-01-02 09:21:36 UTC  === koniec ===
+2027-01-02 19:31:36 UTC  === shmu_zrazkomery 1.0.0 start ===
+2027-01-02 19:31:37 UTC  Na serveri 32 dennych priecinkov (20261202 az 20270102)
+2027-01-02 19:32:30 UTC  Stiahnutych 122 suborov, 119619 zaznamov; novych stanica-hodin 1977, doplnenych 4, neuplnych v pamati 552, najnovsia minuta 2027-01-02T19:29 UTC
+2027-01-02 19:32:30 UTC  === koniec ===
